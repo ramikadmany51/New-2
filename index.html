@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1426">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Dreams to Achieve</title>
+<style>
+:root{--bg:#0b1426;--bg2:#101c34;--card:#13203b;--card2:#0f2e33;--text:#f2f5fb;--muted:#9fb0cc;--accent:#10b981;--gold:#f5a623;--danger:#ef4444;--line:#24365a;--r:20px}
+:root.light{--bg:#eef3fb;--bg2:#e3ebf8;--card:#ffffff;--card2:#e8f7f1;--text:#10203a;--muted:#5b6b86;--line:#d3dcec}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans Hebrew",sans-serif;font-size:16px;overflow-x:hidden}
+body.bg::before{content:"";position:fixed;inset:0;background:radial-gradient(1100px 600px at 50% -10%,rgba(245,166,35,.13),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));z-index:-2}
+body.bg::after{content:"";position:fixed;inset:0;background:url(bg-logo.png) center 62%/min(92vw,520px) no-repeat;opacity:.09;z-index:-1;pointer-events:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+
+.brand b{display:block;font-size:17px}
+.brand small{color:var(--muted);font-size:12px}
+.langs{display:flex;background:var(--card);border:1.5px solid var(--gold);border-radius:999px;padding:3px;direction:ltr}
+.langs button{border:0;background:none;color:var(--text);font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px}
+.langs button.on{background:var(--accent);color:#fff}
+main{padding:14px 14px 110px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:8px}
+.hero{background:linear-gradient(135deg,#1b2a4d,#0f3b36);color:#fff;border-color:rgba(245,166,35,.4)}
+:root.light .hero{background:linear-gradient(135deg,#1f3a6b,#12665a)}
+.hero .date{display:inline-block;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:10px}
+.hero h2{margin:0 0 6px;font-size:22px;line-height:1.35}
+.quote{background:rgba(255,255,255,.1);border-radius:14px;padding:12px;margin-top:10px;font-size:15px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--bg2);border-radius:14px;padding:12px}
+.tile small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
+.tile b{font-size:17px}
+.btn{border:0;background:var(--accent);color:#fff;font-weight:700;font-size:15px;padding:11px 16px;border-radius:14px;cursor:pointer}
+.btn.sec{background:transparent;border:1.5px solid var(--line);color:var(--text)}
+.btn.gold{background:var(--gold);color:#201400}
+.btn.red{background:var(--danger)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+.btn.block{width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1 1 auto}
+.row .fix{flex:none}
+label{display:block;color:var(--muted);font-size:12.5px;margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg2);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit}
+textarea{resize:vertical;min-height:90px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.bar{height:10px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .4s}
+.muted{color:var(--muted);font-size:13px}
+.list>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.list>div:last-child{border-bottom:0}
+.x{background:none;border:0;color:var(--danger);font-size:18px;padding:4px 8px}
+.warn{background:rgba(239,68,68,.15);border:1px solid var(--danger);color:var(--text);padding:10px 12px;border-radius:12px;font-size:14px;margin:8px 0}
+.ok{background:rgba(16,185,129,.15);border:1px solid var(--accent);padding:10px 12px;border-radius:12px;font-size:14px;margin:8px 0}
+.big{font-size:34px;font-weight:800}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;background:var(--bg2);color:var(--muted)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.sw input{width:50px;height:28px;appearance:none;background:var(--line);border:0;border-radius:99px;position:relative;flex:none;padding:0}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked{background:var(--accent)}
+.sw input:checked::after{inset-inline-start:25px}
+nav{position:fixed;bottom:0;inset-inline:0;z-index:30;display:flex;justify-content:space-around;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;padding:6px 0;border-radius:16px;font-family:inherit}
+nav button span{font-size:22px;line-height:1}
+nav button.on{color:var(--text);background:color-mix(in srgb,var(--accent) 25%,transparent);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;padding:4px 2px}
+.msg{max-width:86%;padding:10px 13px;border-radius:18px;line-height:1.55;font-size:15.5px;white-space:pre-wrap;word-break:break-word}
+.msg.u{align-self:flex-start;background:var(--accent);color:#fff;border-end-start-radius:4px}
+.msg.a{align-self:flex-end;background:var(--bg2);border-end-end-radius:4px}
+.msg.t{opacity:.7;font-style:italic}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#6d3fb0,#3a2a78);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
+.avatar.live{box-shadow:0 0 0 4px rgba(16,185,129,.35);animation:p 1.4s infinite}
+@keyframes p{50%{box-shadow:0 0 0 10px rgba(16,185,129,0)}}
+.sleepbars{display:flex;gap:6px;align-items:flex-end;height:80px;margin-top:8px}
+.sleepbars div{flex:1;background:linear-gradient(180deg,var(--gold),var(--accent));border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.sleepbars div small{position:absolute;top:-16px;inset-inline:0;text-align:center;font-size:10px;color:var(--muted)}
+#toast{position:fixed;bottom:96px;inset-inline:16px;margin:auto;max-width:420px;background:#000d;color:#fff;padding:12px 16px;border-radius:14px;text-align:center;z-index:50;opacity:0;pointer-events:none;transition:.3s;font-size:14.5px}
+#toast.show{opacity:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:none;color:var(--text);border-radius:999px;padding:7px 13px;font-size:14px;font-family:inherit}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sw-color{width:34px;height:34px;border-radius:50%;border:3px solid transparent;padding:0}
+.sw-color.on{border-color:var(--text)}
+</style>
+</head>
+<body class="bg">
+<header id="hd"></header>
+<main id="app"></main>
+<nav id="nv"></nav>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ============ helpers ============ */
+const $ = (s) => document.querySelector(s);
+const pad = (n) => String(n).padStart(2, "0");
+const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const today = () => iso(new Date());
+const uid = () => Math.random().toString(36).slice(2, 9);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (v) => {
+  const s = String(v == null ? "" : v).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(",", ".");
+  const n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+};
+const fmt = (n) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(n) + " ₪";
+const r0 = (n) => Math.round(n);
+const val = (id) => { const e = document.getElementById(id); return e ? e.value : ""; };
+function toast(m) { const e = $("#toast"); e.textContent = m; e.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("show"), 2800); }
+function isoAdd(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+
+/* ============ translations ============ */
+const L = {
+ar: {
+ tag: "الأهداف • الصحة • راحة البال", home: "الرئيسية", health: "الصحة", mind: "نفسية", settings: "الإعدادات",
+ save: "حفظ", add: "إضافة", delete: "حذف", date: "التاريخ", time: "الوقت", title: "العنوان", amount: "المبلغ", note: "ملاحظة", today: "اليوم",
+ hrs: "ساعات", days: "أيام", min: "دقيقة",
+ greetM: "صباح الخير", greetA: "نهارك سعيد", greetE: "مساء الخير", hi: "أهلاً بك",
+ quotes: ["خطوة صغيرة كل يوم نحو هدفك تقربك من القمة أكثر مما تتخيل.", "تعبك اليوم هو راحة بالك غداً.", "ما في حلم كبير، في خطوات صغيرة بتتكرر كل يوم.", "الصبر والاستمرار أقوى من الحماس المؤقت.", "كل شيكل بتوفره اليوم هو لبنة في حلمك.", "انت أقوى مما تظن، وأقرب مما تتخيل.", "ابدأ من وين انت، استخدم اللي عندك، اعمل اللي بتقدر عليه.", "الله يبارك في رزقك وتعبك، كل جهد اليوم هو أمان لغدك."],
+ workTitle: "أيام الشغل", workToday: "اشتغلت اليوم", workedYes: "اليوم مسجّل ✔", workedNo: "غير محدد بعد", hoursPerDay: "ساعات اليوم", addDay: "إضافة يوم", workDays: "أيام الشغل", workHours: "الساعات",
+ payTitle: "القبض", gross: "قبل الخصم", net: "الصافي المتوقع", payMode: "طريقة الحساب", daily: "باليوم", hourly: "بالساعة", rateDaily: "أجرة اليوم (₪)", rateHourly: "أجرة الساعة (₪)", tax: "خصم % (ضرائب/تأمين)", payStart: "يبدأ شهر القبض يوم", defHours: "ساعات اليوم الافتراضية", period: "الفترة",
+ goalsTitle: "الأهداف والمصاريف", addGoal: "هدف جديد", goalName: "اسم الهدف (مثلاً: سيارة)", goalTarget: "المبلغ المطلوب (₪)", saved: "جمعت", left: "باقي", noGoals: "ما في أهداف بعد. أضف هدفك الأول!",
+ addTx: "تسجيل حركة", income: "دخل", spend: "صرف", saveTo: "ادخار", noGoalOpt: "بدون هدف", whatFor: "على شو / من وين", txList: "آخر الحركات", spentMonth: "صرفت هالفترة", incomeMonth: "دخل إضافي", savedMonth: "ادخرت", balance: "الباقي",
+ apptsTitle: "المواعيد", nextAppt: "الموعد القادم", noAppts: "لا يوجد مواعيد قادمة", addAppt: "إضافة موعد", apptTitle: "شو الموعد؟",
+ summary: "ملخص اليوم", waterShort: "شرب الماء", kcalShort: "سعرات اليوم", sleepShort: "جدول النوم", workStatus: "حالة الشغل",
+ hProfile: "بياناتي", gender: "الجنس", male: "ذكر", female: "أنثى", age: "العمر", height: "الطول (سم)", weight: "الوزن الحالي (كغم)", startW: "وزن البداية (كغم)", targetW: "الوزن المستهدف (كغم)", activity: "مستوى النشاط",
+ act1: "قليل الحركة", act2: "نشاط خفيف", act3: "نشاط متوسط", act4: "نشاط عالي", act5: "رياضي جداً",
+ bmi: "مؤشر كتلة الجسم", bmiUnder: "نحافة", bmiNormal: "وزن مثالي", bmiOver: "وزن زائد", bmiObese: "سمنة", heightWarn: "الطول المدخل غريب. تأكد إنه بالسنتيمتر (مثلاً 175).", weightWarn: "الوزن المدخل غريب، تأكد منه.", idealRange: "الوزن المثالي لطولك", progress: "تقدمي نحو الهدف",
+ calTitle: "السعرات الحرارية", bmr: "حرق الجسم بالراحة", maintain: "تثبيت الوزن", lose: "تنزيل الوزن", gain: "زيادة الوزن", recommended: "مناسب لهدفك", weeks: "تقريباً أسابيع للوصول", fillProfile: "عبّي بياناتك أولاً (الطول، الوزن، العمر).",
+ waterTitle: "شرب الماء", waterGoal: "هدفك اليوم", undo: "تراجع", custom: "كمية ثانية (مل)",
+ foodTitle: "سعرات اليوم", foodName: "شو أكلت؟", foodKcal: "سعرات", eaten: "أكلت", target: "الهدف",
+ sleepTitle: "النوم", bed: "وقت النوم", wake: "وقت الصحيان", duration: "المدة", logSleep: "سجّل نومة الليلة الماضية", avgSleep: "معدل نومك", sleepNote: "المعدل المناسب للبالغين 7 إلى 9 ساعات.",
+ rowanSub: "مساعدتك الذكية", typeMsg: "اكتب لروان...", send: "إرسال", listening: "عم بسمعك...", thinking: "روان عم تفكر...", wakeMode: "الاستماع لكلمة التنبيه", voiceReply: "ردّ صوتي", noKey: "لازم تضيف مفتاح API من الإعدادات عشان روان تشتغل بذكائها الكامل.", noSR: "جهازك أو المتصفح ما بدعم التعرف على الصوت.", clearChat: "مسح المحادثة", ack: "أيوه؟ سامعتك", errPrefix: "صار خطأ: ", hello: "أهلاً! أنا روان. احكيلي شو في؟",
+ sLang: "اللغة", sTheme: "المظهر", dark: "الوضع الليلي", light: "الوضع النهاري", accent: "لون التطبيق", bg: "الخلفية الاحترافية", sName: "اسم المستخدم", birthday: "تاريخ الميلاد",
+ sNotif: "الإشعارات التحفيزية", notifOn: "تفعيل الإشعارات", every: "كل كم دقيقة؟", notifNote: "الإشعارات بتوصل طول ما التطبيق شغّال أو بالخلفية القريبة. للإشعارات اللي بتوصل والتطبيق مسكّر تماماً بنحتاج خدمة إضافية لاحقاً.", notifDenied: "الإشعارات مرفوضة. فعّلها من إعدادات الموبايل.",
+ vaultTitle: "ملف الملاحظات الخاص", setPw: "اختر كلمة سر", pw: "كلمة السر", create: "إنشاء", unlock: "فتح", lock: "قفل", wrongPw: "كلمة السر غلط", vaultWarn: "ملاحظاتك مشفّرة. إذا نسيت كلمة السر ما في طريقة لاسترجاعها.", vaultSaved: "انحفظت الملاحظات 🔒",
+ sRowan: "روان (الذكاء الاصطناعي)", apiKey: "مفتاح Anthropic API", apiHelp: "بينحفظ على جهازك بس.", model: "النموذج", elKey: "مفتاح ElevenLabs (اختياري لصوت واقعي)", elVoice: "رقم صوت ElevenLabs (Voice ID)", voice: "صوت الجهاز", voiceAuto: "تلقائي", rate: "سرعة الصوت", wakeWords: "كلمات التنبيه (افصل بفاصلة)", city: "مدينتك للطقس",
+ provider: "مزوّد الذكاء", provAuto: "تلقائي (المجاني أولاً ثم المدفوع)", provGemini: "Gemini (مجاني)", provAnthropic: "Anthropic (مدفوع)", gKey: "مفتاح Gemini (مجاني)", gModel: "نموذج Gemini", gHelp: "ادخل aistudio.google.com بحساب Google واضغط Get API key. بدون بطاقة.", undoAct: "تراجع عن آخر إجراء", undone: "تم التراجع", memTitle: "ذاكرة روان", memEmpty: "ما في ذكريات بعد. كل ما حكيتلها عنك رح ينحفظ هون.", rateLimit: "وصلنا حد الاستعمال المجاني مؤقتاً. جرّب بعد شوي.", sData: "نسخة احتياطية", export: "تصدير النسخة", import: "استيراد نسخة", install: "تثبيت التطبيق", imported: "تم الاستيراد", testVoice: "جرّب الصوت", testPhrase: "مرحبا، أنا روان. كيفك اليوم؟"
+},
+he: {
+ tag: "מטרות • בריאות • שלווה", home: "ראשי", health: "בריאות", mind: "נפש", settings: "הגדרות",
+ save: "שמירה", add: "הוספה", delete: "מחיקה", date: "תאריך", time: "שעה", title: "כותרת", amount: "סכום", note: "הערה", today: "היום",
+ hrs: "שעות", days: "ימים", min: "דקות",
+ greetM: "בוקר טוב", greetA: "צהריים טובים", greetE: "ערב טוב", hi: "ברוך הבא",
+ quotes: ["צעד קטן בכל יום לעבר המטרה מקרב אותך לפסגה יותר ממה שנדמה.", "העייפות של היום היא השקט הנפשי של מחר.", "אין חלום גדול, יש צעדים קטנים שחוזרים כל יום.", "סבלנות והתמדה חזקות מהתלהבות רגעית.", "כל שקל שאתה חוסך היום הוא לבנה בחלום שלך.", "אתה חזק יותר ממה שאתה חושב, וקרוב יותר ממה שנדמה.", "התחל מאיפה שאתה, השתמש במה שיש לך, עשה מה שאתה יכול.", "כל מאמץ היום הוא ביטחון למחר."],
+ workTitle: "ימי עבודה", workToday: "עבדתי היום", workedYes: "היום נרשם ✔", workedNo: "עוד לא הוגדר", hoursPerDay: "שעות היום", addDay: "הוספת יום", workDays: "ימי עבודה", workHours: "שעות",
+ payTitle: "משכורת", gross: "ברוטו", net: "נטו צפוי", payMode: "שיטת חישוב", daily: "ליום", hourly: "לשעה", rateDaily: "שכר ליום (₪)", rateHourly: "שכר לשעה (₪)", tax: "ניכוי % (מס/ביטוח)", payStart: "חודש המשכורת מתחיל ביום", defHours: "שעות ברירת מחדל ליום", period: "תקופה",
+ goalsTitle: "מטרות והוצאות", addGoal: "מטרה חדשה", goalName: "שם המטרה (למשל: רכב)", goalTarget: "הסכום הנדרש (₪)", saved: "נחסך", left: "נשאר", noGoals: "אין עדיין מטרות. הוסף את הראשונה!",
+ addTx: "רישום תנועה", income: "הכנסה", spend: "הוצאה", saveTo: "חיסכון", noGoalOpt: "ללא מטרה", whatFor: "על מה / מאיפה", txList: "תנועות אחרונות", spentMonth: "הוצאת בתקופה", incomeMonth: "הכנסה נוספת", savedMonth: "חסכת", balance: "יתרה",
+ apptsTitle: "פגישות", nextAppt: "הפגישה הבאה", noAppts: "אין פגישות קרובות", addAppt: "הוספת פגישה", apptTitle: "מה הפגישה?",
+ summary: "סיכום היום", waterShort: "שתיית מים", kcalShort: "קלוריות היום", sleepShort: "לוח שינה", workStatus: "מצב עבודה",
+ hProfile: "הנתונים שלי", gender: "מין", male: "זכר", female: "נקבה", age: "גיל", height: "גובה (ס״מ)", weight: "משקל נוכחי (ק״ג)", startW: "משקל התחלתי (ק״ג)", targetW: "משקל יעד (ק״ג)", activity: "רמת פעילות",
+ act1: "יושבני", act2: "פעילות קלה", act3: "פעילות בינונית", act4: "פעילות גבוהה", act5: "ספורטאי מאוד",
+ bmi: "מדד מסת גוף", bmiUnder: "תת משקל", bmiNormal: "משקל תקין", bmiOver: "עודף משקל", bmiObese: "השמנה", heightWarn: "הגובה שהוזן נראה חריג. ודא שהוא בס״מ (למשל 175).", weightWarn: "המשקל שהוזן נראה חריג, ודא אותו.", idealRange: "המשקל התקין לגובה שלך", progress: "ההתקדמות שלי ליעד",
+ calTitle: "קלוריות", bmr: "שריפה במנוחה", maintain: "שמירה על המשקל", lose: "ירידה במשקל", gain: "עלייה במשקל", recommended: "מתאים ליעד שלך", weeks: "שבועות משוערים להגעה", fillProfile: "מלא קודם את הנתונים (גובה, משקל, גיל).",
+ waterTitle: "שתיית מים", waterGoal: "היעד להיום", undo: "ביטול", custom: "כמות אחרת (מ״ל)",
+ foodTitle: "קלוריות היום", foodName: "מה אכלת?", foodKcal: "קלוריות", eaten: "אכלת", target: "יעד",
+ sleepTitle: "שינה", bed: "שעת שינה", wake: "שעת קימה", duration: "משך", logSleep: "רשום את שינת הלילה", avgSleep: "ממוצע השינה", sleepNote: "הממוצע המומלץ למבוגרים הוא 7 עד 9 שעות.",
+ rowanSub: "העוזרת החכמה שלך", typeMsg: "כתוב לרוואן...", send: "שלח", listening: "מקשיבה לך...", thinking: "רוואן חושבת...", wakeMode: "האזנה למילת הקסם", voiceReply: "תשובה קולית", noKey: "צריך להוסיף מפתח API בהגדרות כדי שרוואן תעבוד בחכמה מלאה.", noSR: "המכשיר או הדפדפן לא תומכים בזיהוי קול.", clearChat: "נקה שיחה", ack: "כן? אני שומעת", errPrefix: "אירעה שגיאה: ", hello: "היי! אני רוואן. ספר לי, מה קורה?",
+ sLang: "שפה", sTheme: "מראה", dark: "מצב לילה", light: "מצב יום", accent: "צבע האפליקציה", bg: "רקע מקצועי", sName: "שם משתמש", birthday: "תאריך לידה",
+ sNotif: "התראות מוטיבציה", notifOn: "הפעלת התראות", every: "כל כמה דקות?", notifNote: "ההתראות מגיעות כשהאפליקציה פתוחה או ברקע הקרוב. להתראות כשהאפליקציה סגורה לגמרי נצטרך שירות נוסף בהמשך.", notifDenied: "ההתראות נחסמו. הפעל אותן בהגדרות הטלפון.",
+ vaultTitle: "קובץ הערות פרטי", setPw: "בחר סיסמה", pw: "סיסמה", create: "יצירה", unlock: "פתיחה", lock: "נעילה", wrongPw: "סיסמה שגויה", vaultWarn: "ההערות מוצפנות. אם תשכח את הסיסמה אי אפשר לשחזר אותן.", vaultSaved: "ההערות נשמרו 🔒",
+ sRowan: "רוואן (בינה מלאכותית)", apiKey: "מפתח Anthropic API", apiHelp: "נשמר רק במכשיר שלך.", model: "מודל", elKey: "מפתח ElevenLabs (אופציונלי לקול אנושי)", elVoice: "מזהה קול ב-ElevenLabs (Voice ID)", voice: "קול המכשיר", voiceAuto: "אוטומטי", rate: "מהירות דיבור", wakeWords: "מילות הפעלה (מופרדות בפסיק)", city: "העיר שלך למזג האוויר",
+ provider: "ספק הבינה", provAuto: "אוטומטי (חינמי קודם ואז בתשלום)", provGemini: "Gemini (חינמי)", provAnthropic: "Anthropic (בתשלום)", gKey: "מפתח Gemini (חינמי)", gModel: "מודל Gemini", gHelp: "היכנס ל-aistudio.google.com עם חשבון Google ולחץ Get API key. בלי כרטיס אשראי.", undoAct: "ביטול הפעולה האחרונה", undone: "בוטל", memTitle: "הזיכרון של רוואן", memEmpty: "אין עדיין זיכרונות. כל מה שתספר לה עליך יישמר כאן.", rateLimit: "הגענו זמנית למגבלת השימוש החינמי. נסה שוב עוד מעט.", sData: "גיבוי", export: "ייצוא גיבוי", import: "ייבוא גיבוי", install: "התקנת האפליקציה", imported: "הייבוא הושלם", testVoice: "נסה את הקול", testPhrase: "שלום, אני רוואן. מה שלומך היום?"
+},
+en: {
+ tag: "Goals • Health • Peace of mind", home: "Home", health: "Health", mind: "Mind", settings: "Settings",
+ save: "Save", add: "Add", delete: "Delete", date: "Date", time: "Time", title: "Title", amount: "Amount", note: "Note", today: "Today",
+ hrs: "hours", days: "days", min: "min",
+ greetM: "Good morning", greetA: "Good afternoon", greetE: "Good evening", hi: "Welcome",
+ quotes: ["A small step each day toward your goal brings you closer to the summit than you think.", "Today's effort is tomorrow's peace of mind.", "There are no big dreams, only small steps repeated every day.", "Patience and consistency beat short-lived excitement.", "Every shekel you save today is a brick in your dream.", "You are stronger than you think and closer than you imagine.", "Start where you are, use what you have, do what you can.", "Every effort today is security for tomorrow."],
+ workTitle: "Work days", workToday: "I worked today", workedYes: "Today logged ✔", workedNo: "Not set yet", hoursPerDay: "Today's hours", addDay: "Add a day", workDays: "Work days", workHours: "Hours",
+ payTitle: "Salary", gross: "Before deductions", net: "Expected net", payMode: "Pay type", daily: "Daily", hourly: "Hourly", rateDaily: "Daily rate (₪)", rateHourly: "Hourly rate (₪)", tax: "Deduction % (tax/insurance)", payStart: "Pay month starts on day", defHours: "Default hours per day", period: "Period",
+ goalsTitle: "Goals & spending", addGoal: "New goal", goalName: "Goal name (e.g. car)", goalTarget: "Target amount (₪)", saved: "Saved", left: "Left", noGoals: "No goals yet. Add your first one!",
+ addTx: "Log a transaction", income: "Income", spend: "Spent", saveTo: "Saved", noGoalOpt: "No goal", whatFor: "What for / from where", txList: "Recent transactions", spentMonth: "Spent this period", incomeMonth: "Extra income", savedMonth: "Saved", balance: "Balance",
+ apptsTitle: "Appointments", nextAppt: "Next appointment", noAppts: "No upcoming appointments", addAppt: "Add appointment", apptTitle: "What is it?",
+ summary: "Today's summary", waterShort: "Water", kcalShort: "Calories today", sleepShort: "Sleep schedule", workStatus: "Work status",
+ hProfile: "My details", gender: "Gender", male: "Male", female: "Female", age: "Age", height: "Height (cm)", weight: "Current weight (kg)", startW: "Starting weight (kg)", targetW: "Target weight (kg)", activity: "Activity level",
+ act1: "Sedentary", act2: "Lightly active", act3: "Moderately active", act4: "Very active", act5: "Athlete",
+ bmi: "Body mass index", bmiUnder: "Underweight", bmiNormal: "Healthy weight", bmiOver: "Overweight", bmiObese: "Obese", heightWarn: "That height looks off. Make sure it is in cm (e.g. 175).", weightWarn: "That weight looks off, please check it.", idealRange: "Healthy weight range for your height", progress: "Progress to my goal",
+ calTitle: "Calories", bmr: "Resting burn", maintain: "Maintain", lose: "Lose weight", gain: "Gain weight", recommended: "Fits your goal", weeks: "Approx. weeks to reach it", fillProfile: "Fill in your details first (height, weight, age).",
+ waterTitle: "Water", waterGoal: "Today's goal", undo: "Undo", custom: "Other amount (ml)",
+ foodTitle: "Today's calories", foodName: "What did you eat?", foodKcal: "kcal", eaten: "Eaten", target: "Target",
+ sleepTitle: "Sleep", bed: "Bedtime", wake: "Wake time", duration: "Duration", logSleep: "Log last night's sleep", avgSleep: "Your average", sleepNote: "Adults need about 7 to 9 hours.",
+ rowanSub: "Your smart assistant", typeMsg: "Write to Rawan...", send: "Send", listening: "Listening...", thinking: "Rawan is thinking...", wakeMode: "Listen for wake word", voiceReply: "Voice replies", noKey: "Add your API key in Settings so Rawan can use her full intelligence.", noSR: "This device or browser does not support speech recognition.", clearChat: "Clear chat", ack: "Yes? I'm listening", errPrefix: "Error: ", hello: "Hi! I'm Rawan. Tell me, what's up?",
+ sLang: "Language", sTheme: "Appearance", dark: "Dark mode", light: "Light mode", accent: "App color", bg: "Pro background", sName: "User name", birthday: "Birthday",
+ sNotif: "Motivational notifications", notifOn: "Enable notifications", every: "Every how many minutes?", notifNote: "Notifications arrive while the app is open or recently in the background. Delivery when the app is fully closed needs an extra service later.", notifDenied: "Notifications are blocked. Enable them in your phone settings.",
+ vaultTitle: "Private notes", setPw: "Choose a password", pw: "Password", create: "Create", unlock: "Unlock", lock: "Lock", wrongPw: "Wrong password", vaultWarn: "Your notes are encrypted. If you forget the password they cannot be recovered.", vaultSaved: "Notes saved 🔒",
+ sRowan: "Rawan (AI)", apiKey: "Anthropic API key", apiHelp: "Stored only on your device.", model: "Model", elKey: "ElevenLabs key (optional, human-like voice)", elVoice: "ElevenLabs Voice ID", voice: "Device voice", voiceAuto: "Automatic", rate: "Speech speed", wakeWords: "Wake words (comma separated)", city: "Your city for weather",
+ provider: "AI provider", provAuto: "Automatic (free first, then paid)", provGemini: "Gemini (free)", provAnthropic: "Anthropic (paid)", gKey: "Gemini key (free)", gModel: "Gemini model", gHelp: "Go to aistudio.google.com with a Google account and press Get API key. No card needed.", undoAct: "Undo last action", undone: "Undone", memTitle: "Rawan's memory", memEmpty: "No memories yet. Whatever you tell her about yourself will be saved here.", rateLimit: "We hit the free usage limit for now. Try again in a bit.", sData: "Backup", export: "Export backup", import: "Import backup", install: "Install the app", imported: "Imported", testVoice: "Test voice", testPhrase: "Hi, I'm Rawan. How are you today?"
+}
+};
+const t = (k) => (L[S.lang] && L[S.lang][k] != null ? L[S.lang][k] : L.en[k] != null ? L.en[k] : k);
+const rowanName = () => (S.lang === "ar" ? "روان" : S.lang === "he" ? "רוואן" : "Rawan");
+
+/* ============ state ============ */
+const KEY = "dta_v1";
+const DEF = {
+  name: "", lang: "ar", theme: "dark", accent: "#10b981", bg: true, birth: "",
+  profile: { gender: "m", age: "", height: "", weight: "", startWeight: "", targetWeight: "", activity: 1.375 },
+  water: {}, food: {}, sleep: [], sleepPlan: { bed: "23:30", wake: "07:00" },
+  work: [], pay: { mode: "daily", rate: 0, hourly: 0, tax: 0, startDay: 1, defHours: 8 },
+  goals: [], tx: [], appts: [], mem: [], chat: [], quoteShift: 0, mood: "calm", summary: "", sumIdx: 0, actions: [], lastTalk: 0,
+  notif: { on: false, every: 240, last: 0 },
+  rowan: { apiKey: "", model: "claude-sonnet-5-5", wake: "روان, rawan, רוואן", wakeOn: false, voice: "", rate: 1, elKey: "", elVoice: "", autoSpeak: true, city: "", provider: "auto", gKey: "", gModel: "gemini-flash-latest" },
+  vault: null
+};
+function merge(base, o) {
+  if (Array.isArray(base) || typeof base !== "object" || base === null) return o === undefined || o === null ? base : o;
+  const out = {};
+  for (const k of Object.keys(base)) out[k] = merge(base[k], o && o[k]);
+  if (o) for (const k of Object.keys(o)) if (!(k in out)) out[k] = o[k];
+  return out;
+}
+function load() { try { return merge(DEF, JSON.parse(localStorage.getItem(KEY))); } catch (e) { return JSON.parse(JSON.stringify(DEF)); } }
+let S = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Storage error"); } }
+let page = "home";
+let deferredInstall = null;
+
+/* ============ finance / health calcs ============ */
+function period() {
+  const d = new Date();
+  const sd = Math.min(28, Math.max(1, r0(num(S.pay.startDay)) || 1));
+  let s = new Date(d.getFullYear(), d.getMonth(), sd);
+  if (d < s) s = new Date(d.getFullYear(), d.getMonth() - 1, sd);
+  const e = new Date(s.getFullYear(), s.getMonth() + 1, sd - 1);
+  return { s: iso(s), e: iso(e) };
+}
+function inPeriod(date, p) { return date >= p.s && date <= p.e; }
+function salary() {
+  const p = period();
+  const days = S.work.filter((w) => inPeriod(w.date, p)).sort((a, b) => b.date.localeCompare(a.date));
+  const hours = days.reduce((a, w) => a + num(w.hours), 0);
+  const gross = S.pay.mode === "hourly" ? hours * num(S.pay.hourly) : days.length * num(S.pay.rate);
+  const net = gross * (1 - num(S.pay.tax) / 100);
+  return { p, days, hours, gross, net };
+}
+function goalSaved(g) { return S.tx.filter((x) => x.type === "save" && x.goalId === g.id).reduce((a, x) => a + num(x.amount), 0); }
+function ageNow() {
+  if (S.birth) { const b = new Date(S.birth), n = new Date(); let a = n.getFullYear() - b.getFullYear(); const m = n.getMonth() - b.getMonth(); if (m < 0 || (m === 0 && n.getDate() < b.getDate())) a--; if (a > 0 && a < 120) return a; }
+  return num(S.profile.age);
+}
+function health() {
+  const p = S.profile, h = num(p.height), w = num(p.weight), a = ageNow();
+  const ok = h >= 100 && h <= 250 && w >= 25 && w <= 350;
+  const hm = h / 100;
+  const bmi = ok ? w / (hm * hm) : 0;
+  const bmr = ok && a > 0 ? 10 * w + 6.25 * h - 5 * a + (p.gender === "f" ? -161 : 5) : 0;
+  const tdee = bmr * num(p.activity || 1.375);
+  const water = ok ? Math.max(1500, Math.round((w * 30) / 50) * 50) : 2000;
+  const tw = num(p.targetWeight);
+  const goal = !tw || Math.abs(tw - w) < 1 ? "maintain" : tw < w ? "lose" : "gain";
+  return { h, w, a, ok, bmi, bmr, tdee, water, tw, goal, lo: ok ? 18.5 * hm * hm : 0, hi: ok ? 24.9 * hm * hm : 0 };
+}
+function kcalTarget() { const H = health(); if (!H.tdee) return 0; return r0(H.goal === "lose" ? H.tdee - 500 : H.goal === "gain" ? H.tdee + 300 : H.tdee); }
+function sleepDur(bed, wake) { const [bh, bm] = bed.split(":").map(Number), [wh, wm] = wake.split(":").map(Number); let m = wh * 60 + wm - (bh * 60 + bm); if (m <= 0) m += 1440; return m / 60; }
+function nextAppts() { const now = iso(new Date()) + "T" + pad(new Date().getHours()) + ":" + pad(new Date().getMinutes()); return S.appts.filter((a) => a.date + "T" + (a.time || "00:00") >= now).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || ""))); }
+const LOC = { ar: "ar-u-nu-latn", he: "he-IL", en: "en-GB" };
+const dateLabel = (d) => new Date(d + "T12:00:00").toLocaleDateString(LOC[S.lang], { weekday: "long", day: "numeric", month: "long" });
+
+/* ============ rendering ============ */
+const LOGO = '<img src="logo-256.png" alt="" style="width:48px;height:48px;border-radius:12px;flex:none">';
+function head() {
+  $("#hd").innerHTML = '<div class="langs">' + ["en", "he", "ar"].map((l) => '<button class="' + (S.lang === l ? "on" : "") + '" onclick="A.lang(\'' + l + '\')">' + l.toUpperCase() + "</button>").join("") + '</div><div class="brand">' + LOGO + "<div><b>Dreams to Achieve</b><small>" + t("tag") + "</small></div></div>";
+}
+function navi() {
+  const items = [["home", "🏠"], ["health", "❤️"], ["mind", "🧠"], ["settings", "⚙️"]];
+  $("#nv").innerHTML = items.map(([k, i]) => '<button class="' + (page === k ? "on" : "") + '" onclick="A.go(\'' + k + '\')"><span>' + i + "</span>" + t(k) + "</button>").join("");
+}
+function render() {
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = S.lang === "en" ? "ltr" : "rtl";
+  document.documentElement.classList.toggle("light", S.theme === "light");
+  document.body.classList.toggle("bg", !!S.bg);
+  document.documentElement.style.setProperty("--accent", S.accent);
+  head(); navi();
+  const f = { home: rHome, health: rHealth, mind: rMind, settings: rSettings }[page];
+  const y = window.scrollY;
+  $("#app").innerHTML = f();
+  if (page === "mind") { drawChat(); } else window.scrollTo(0, y);
+}
+const field = (label, inner) => "<label>" + label + "</label>" + inner;
+const inp = (id, v, type, extra) => '<input id="' + id + '" type="' + (type || "text") + '" value="' + esc(v) + '" ' + (extra || "") + ">";
+
+function rHome() {
+  const n = new Date(), hr = n.getHours();
+  const greet = hr < 12 ? t("greetM") : hr < 18 ? t("greetA") : t("greetE");
+  const q = t("quotes"); const qi = (Math.floor(Date.now() / 86400000) + S.quoteShift) % q.length;
+  const sal = salary(), p = sal.p, td = today();
+  const H = health(), wToday = S.work.find((w) => w.date === td);
+  const waterNow = S.water[td] || 0, eaten = (S.food[td] || []).reduce((a, x) => a + num(x.kcal), 0), kt = kcalTarget();
+  const na = nextAppts()[0];
+  const spent = S.tx.filter((x) => x.type === "spend" && inPeriod(x.date, p)).reduce((a, x) => a + num(x.amount), 0);
+  const extra = S.tx.filter((x) => x.type === "income" && inPeriod(x.date, p)).reduce((a, x) => a + num(x.amount), 0);
+  const sv = S.tx.filter((x) => x.type === "save" && inPeriod(x.date, p)).reduce((a, x) => a + num(x.amount), 0);
+  const bal = sal.net + extra - spent - sv;
+  let h = '<div class="card hero"><span class="date">📅 ' + dateLabel(td) + "</span><h2>" + greet + (S.name ? " " + esc(S.name) : "") + " 💪</h2><div class=\"quote\" onclick=\"A.nextQuote()\">" + esc(q[qi]) + "</div></div>";
+  h += '<div class="card"><h3>📌 ' + t("summary") + '</h3><div class="grid">' +
+    '<div class="tile"><small>💼 ' + t("workStatus") + "</small><b>" + (wToday ? t("workedYes") : t("workedNo")) + "</b></div>" +
+    '<div class="tile"><small>💧 ' + t("waterShort") + "</small><b>" + waterNow + " / " + H.water + " ml</b></div>" +
+    '<div class="tile"><small>🔥 ' + t("kcalShort") + "</small><b>" + eaten + " / " + (kt || "—") + "</b></div>" +
+    '<div class="tile"><small>😴 ' + t("sleepShort") + "</small><b>" + S.sleepPlan.wake + " ← " + S.sleepPlan.bed + "</b></div>" +
+    '</div><div class="tile" style="margin-top:10px"><small>📆 ' + t("nextAppt") + "</small><b>" + (na ? esc(na.title) + " · " + dateLabel(na.date) + (na.time ? " " + na.time : "") : t("noAppts")) + "</b></div></div>";
+  /* work + salary */
+  h += '<div class="card"><h3>💼 ' + t("workTitle") + "</h3>" +
+    '<button class="btn block ' + (wToday ? "sec" : "") + '" onclick="A.workToggle()">' + (wToday ? "✔ " : "") + t("workToday") + "</button>" +
+    (wToday ? field(t("hoursPerDay"), inp("wh", wToday.hours, "number", 'step="0.5" onchange="A.workHours(this.value)"')) : "") +
+    '<div class="row" style="margin-top:10px"><input id="wd" type="date" value="' + td + '"><input id="whn" type="number" step="0.5" value="' + esc(S.pay.defHours) + '" style="max-width:90px"><button class="btn sm fix" onclick="A.addWork()">' + t("addDay") + "</button></div>" +
+    '<div class="list" style="margin-top:6px">' + sal.days.slice(0, 8).map((w) => "<div><span>" + dateLabel(w.date) + " · " + w.hours + "h</span><button class=\"x\" onclick=\"A.delWork('" + w.id + "')\">✕</button></div>").join("") + "</div></div>";
+  h += '<div class="card"><h3>💰 ' + t("payTitle") + '</h3><p class="muted" style="margin:0 0 8px">' + t("period") + ": " + p.s + " → " + p.e + '</p><div class="grid">' +
+    '<div class="tile"><small>' + t("workDays") + "</small><b>" + sal.days.length + "</b></div>" +
+    '<div class="tile"><small>' + t("workHours") + "</small><b>" + sal.hours + "</b></div>" +
+    '<div class="tile"><small>' + t("gross") + "</small><b>" + fmt(sal.gross) + "</b></div>" +
+    '<div class="tile"><small>' + t("net") + "</small><b style=\"color:var(--accent)\">" + fmt(sal.net) + "</b></div></div>" +
+    '<div class="chips" style="margin:12px 0 4px"><button class="chip ' + (S.pay.mode === "daily" ? "on" : "") + '" onclick="A.payMode(\'daily\')">' + t("daily") + '</button><button class="chip ' + (S.pay.mode === "hourly" ? "on" : "") + '" onclick="A.payMode(\'hourly\')">' + t("hourly") + "</button></div>" +
+    (S.pay.mode === "daily" ? field(t("rateDaily"), inp("pr", S.pay.rate, "number", 'step="any" onchange="A.pay(\'rate\',this.value)"')) : field(t("rateHourly"), inp("ph", S.pay.hourly, "number", 'step="any" onchange="A.pay(\'hourly\',this.value)"'))) +
+    '<div class="row"><div>' + field(t("tax"), inp("pt", S.pay.tax, "number", 'step="any" onchange="A.pay(\'tax\',this.value)"')) + "</div><div>" + field(t("payStart"), inp("ps", S.pay.startDay, "number", 'min="1" max="28" onchange="A.pay(\'startDay\',this.value)"')) + "</div></div>" +
+    field(t("defHours"), inp("pd", S.pay.defHours, "number", 'step="0.5" onchange="A.pay(\'defHours\',this.value)"')) + "</div>";
+  /* goals */
+  h += '<div class="card"><h3>🎯 ' + t("goalsTitle") + "</h3>";
+  h += S.goals.length ? S.goals.map((g) => { const sv2 = goalSaved(g), pc = Math.min(100, g.target ? (sv2 / g.target) * 100 : 0); return '<div class="tile" style="margin-bottom:10px"><div class="row"><b>' + esc(g.name) + '</b><span class="fix muted">' + r0(pc) + '%</span><button class="x fix" onclick="A.delGoal(\'' + g.id + '\')">✕</button></div><div class="bar"><i style="width:' + pc + '%"></i></div><span class="muted">' + t("saved") + " " + fmt(sv2) + " / " + fmt(num(g.target)) + " · " + t("left") + " " + fmt(Math.max(0, num(g.target) - sv2)) + "</span></div>"; }).join("") : '<p class="muted">' + t("noGoals") + "</p>";
+  h += '<div class="row"><input id="gn" placeholder="' + esc(t("goalName")) + '"><input id="gt" type="number" placeholder="' + esc(t("goalTarget")) + '" style="max-width:130px"><button class="btn sm fix" onclick="A.addGoal()">' + t("add") + "</button></div></div>";
+  h += '<div class="card"><h3>🧾 ' + t("addTx") + '</h3><div class="chips" id="txc">' + ["spend", "save", "income"].map((k, i) => '<button class="chip ' + (i === 0 ? "on" : "") + '" data-k="' + k + '" onclick="A.txType(\'' + k + '\')">' + t(k === "save" ? "saveTo" : k) + "</button>").join("") + "</div>" +
+    '<div class="row" style="margin-top:10px"><input id="xa" type="number" step="any" placeholder="' + esc(t("amount")) + '"><input id="xd" type="date" value="' + td + '"></div>' +
+    '<div class="row" style="margin-top:8px"><input id="xn" placeholder="' + esc(t("whatFor")) + '"><select id="xg"><option value="">' + t("noGoalOpt") + "</option>" + S.goals.map((g) => '<option value="' + g.id + '">' + esc(g.name) + "</option>").join("") + '</select></div><button class="btn block" style="margin-top:10px" onclick="A.addTx()">' + t("add") + "</button>" +
+    '<div class="grid" style="margin-top:12px"><div class="tile"><small>' + t("spentMonth") + "</small><b>" + fmt(spent) + '</b></div><div class="tile"><small>' + t("savedMonth") + "</small><b>" + fmt(sv) + '</b></div><div class="tile"><small>' + t("incomeMonth") + "</small><b>" + fmt(extra) + '</b></div><div class="tile"><small>' + t("balance") + '</small><b style="color:' + (bal < 0 ? "var(--danger)" : "var(--accent)") + '">' + fmt(bal) + "</b></div></div>" +
+    '<h3 style="margin-top:14px;font-size:15px">' + t("txList") + '</h3><div class="list">' + S.tx.slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map((x) => "<div><span>" + (x.type === "spend" ? "🔻" : x.type === "save" ? "🏦" : "🔺") + " " + esc(x.note || t(x.type === "save" ? "saveTo" : x.type)) + " · " + x.date.slice(5) + "</span><span><b>" + fmt(num(x.amount)) + "</b><button class=\"x\" onclick=\"A.delTx('" + x.id + "')\">✕</button></span></div>").join("") + "</div></div>";
+  /* appointments */
+  h += '<div class="card"><h3>📆 ' + t("apptsTitle") + '</h3><div class="list">' + nextAppts().slice(0, 6).map((a) => "<div><span>" + esc(a.title) + " · " + dateLabel(a.date) + (a.time ? " " + a.time : "") + "</span><button class=\"x\" onclick=\"A.delAppt('" + a.id + "')\">✕</button></div>").join("") + "</div>" +
+    '<input id="at" placeholder="' + esc(t("apptTitle")) + '" style="margin-top:8px"><div class="row" style="margin-top:8px"><input id="ad" type="date" value="' + td + '"><input id="atm" type="time" value="10:00"><button class="btn sm fix" onclick="A.addAppt()">' + t("add") + "</button></div></div>";
+  return h;
+}
+
+function rHealth() {
+  const H = health(), p = S.profile, td = today();
+  let h = '<div class="card"><h3>🧍 ' + t("hProfile") + '</h3><div class="chips"><button class="chip ' + (p.gender === "m" ? "on" : "") + '" onclick="A.prof(\'gender\',\'m\')">' + t("male") + '</button><button class="chip ' + (p.gender === "f" ? "on" : "") + '" onclick="A.prof(\'gender\',\'f\')">' + t("female") + "</button></div>" +
+    '<div class="row"><div>' + field(t("height"), inp("hh", p.height, "number", 'step="any" onchange="A.prof(\'height\',this.value)"')) + "</div><div>" + field(t("weight"), inp("hw", p.weight, "number", 'step="any" onchange="A.prof(\'weight\',this.value)"')) + "</div></div>" +
+    '<div class="row"><div>' + field(t("startW"), inp("hs", p.startWeight, "number", 'step="any" onchange="A.prof(\'startWeight\',this.value)"')) + "</div><div>" + field(t("targetW"), inp("ht", p.targetWeight, "number", 'step="any" onchange="A.prof(\'targetWeight\',this.value)"')) + "</div></div>" +
+    field(t("age") + (S.birth ? " ✔" : ""), inp("ha", S.birth ? ageNow() : p.age, "number", (S.birth ? "disabled " : "") + 'onchange="A.prof(\'age\',this.value)"')) +
+    field(t("activity"), '<select onchange="A.prof(\'activity\',this.value)">' + [[1.2, "act1"], [1.375, "act2"], [1.55, "act3"], [1.725, "act4"], [1.9, "act5"]].map(([v, k]) => '<option value="' + v + '" ' + (num(p.activity) === v ? "selected" : "") + ">" + t(k) + "</option>").join("") + "</select>") + "</div>";
+  /* BMI */
+  h += '<div class="card"><h3>⚖️ ' + t("bmi") + "</h3>";
+  if (num(p.height) && (num(p.height) < 100 || num(p.height) > 250)) h += '<div class="warn">⚠️ ' + t("heightWarn") + "</div>";
+  if (num(p.weight) && (num(p.weight) < 25 || num(p.weight) > 350)) h += '<div class="warn">⚠️ ' + t("weightWarn") + "</div>";
+  if (H.ok) {
+    const cat = H.bmi < 18.5 ? ["bmiUnder", "#38bdf8"] : H.bmi < 25 ? ["bmiNormal", "#10b981"] : H.bmi < 30 ? ["bmiOver", "#f5a623"] : ["bmiObese", "#ef4444"];
+    const sw = num(p.startWeight), prog = sw && H.tw && sw !== H.tw ? Math.max(0, Math.min(100, ((sw - H.w) / (sw - H.tw)) * 100)) : 0;
+    h += '<div class="big" style="color:' + cat[1] + '">' + H.bmi.toFixed(1) + '</div><b style="color:' + cat[1] + '">' + t(cat[0]) + '</b><p class="muted">' + t("idealRange") + ": " + H.lo.toFixed(1) + " – " + H.hi.toFixed(1) + " kg</p>" +
+      (H.tw ? "<p class=\"muted\" style=\"margin-bottom:0\">" + t("progress") + ": " + r0(prog) + '%</p><div class="bar"><i style="width:' + prog + '%"></i></div>' : "");
+  } else h += '<p class="muted">' + t("fillProfile") + "</p>";
+  h += "</div>";
+  /* calories */
+  h += '<div class="card"><h3>🔥 ' + t("calTitle") + "</h3>";
+  if (H.tdee) {
+    const items = [["lose", r0(H.tdee - 500)], ["maintain", r0(H.tdee)], ["gain", r0(H.tdee + 300)]];
+    h += '<p class="muted" style="margin-top:0">' + t("bmr") + ": " + r0(H.bmr) + " kcal</p>" + '<div class="grid" style="grid-template-columns:1fr 1fr 1fr">' + items.map(([k, v]) => '<div class="tile" style="' + (k === H.goal ? "outline:2px solid var(--accent)" : "") + '"><small>' + t(k) + "</small><b>" + v + "</b></div>").join("") + "</div>";
+    if (H.tw && H.tw !== H.w) h += '<p class="muted">' + t("recommended") + ": " + t(H.goal) + " · " + t("weeks") + ": " + Math.ceil(Math.abs(H.w - H.tw) / 0.5) + "</p>";
+  } else h += '<p class="muted">' + t("fillProfile") + "</p>";
+  const food = S.food[td] || [], eaten = food.reduce((a, x) => a + num(x.kcal), 0), kt = kcalTarget();
+  h += '<h3 style="font-size:15px;margin-top:14px">' + t("foodTitle") + ": " + eaten + " / " + (kt || "—") + '</h3><div class="bar"><i style="width:' + (kt ? Math.min(100, (eaten / kt) * 100) : 0) + '%"></i></div><div class="list">' + food.map((f, i) => "<div><span>" + esc(f.n) + " · " + f.kcal + '</span><button class="x" onclick="A.delFood(' + i + ')">✕</button></div>').join("") + "</div>" +
+    '<div class="row" style="margin-top:8px"><input id="fn" placeholder="' + esc(t("foodName")) + '"><input id="fk" type="number" placeholder="' + esc(t("foodKcal")) + '" style="max-width:100px"><button class="btn sm fix" onclick="A.addFood()">' + t("add") + "</button></div></div>";
+  /* water */
+  const wn = S.water[td] || 0;
+  h += '<div class="card"><h3>💧 ' + t("waterTitle") + '</h3><div class="big">' + wn + ' <span class="muted" style="font-size:16px">/ ' + H.water + ' ml</span></div><div class="bar"><i style="width:' + Math.min(100, (wn / H.water) * 100) + '%"></i></div>' +
+    '<div class="chips">' + [150, 250, 500].map((v) => '<button class="chip" onclick="A.water(' + v + ')">+' + v + "</button>").join("") + '<button class="chip" onclick="A.water(-250)">↩ ' + t("undo") + '</button></div><div class="row" style="margin-top:8px"><input id="wc" type="number" placeholder="' + esc(t("custom")) + '"><button class="btn sm fix" onclick="A.water(num(val(\'wc\')))">' + t("add") + "</button></div></div>";
+  /* sleep */
+  const dur = sleepDur(S.sleepPlan.bed, S.sleepPlan.wake), last = S.sleep.slice(-7), avg = last.length ? last.reduce((a, x) => a + x.dur, 0) / last.length : 0;
+  h += '<div class="card"><h3>😴 ' + t("sleepTitle") + '</h3><div class="row"><div>' + field(t("bed"), inp("sb", S.sleepPlan.bed, "time", 'onchange="A.sleepPlan()"')) + "</div><div>" + field(t("wake"), inp("sw", S.sleepPlan.wake, "time", 'onchange="A.sleepPlan()"')) + "</div></div>" +
+    '<p class="muted">' + t("duration") + ": " + dur.toFixed(1) + " h</p><button class=\"btn sec block\" onclick=\"A.logSleep()\">" + t("logSleep") + "</button>" +
+    (avg ? '<p style="margin-bottom:0">' + t("avgSleep") + ": <b>" + avg.toFixed(1) + ' h</b></p><div class="sleepbars">' + last.map((x) => '<div style="height:' + Math.min(100, (x.dur / 10) * 100) + '%"><small>' + x.dur.toFixed(1) + "</small></div>").join("") + "</div>" : "") +
+    '<p class="muted">' + t("sleepNote") + "</p></div>";
+  return h;
+}
+
+/* ---- mind page ---- */
+let busy = false, listening = false, speaking = false;
+const MOODS = { calm: "🌸", happy: "😊", laughing: "😂", playful: "😜", caring: "🥰", sad: "😢", upset: "😤" };
+const moodEmoji = () => MOODS[S.mood] || "🌸";
+function rMind() {
+  const R = S.rowan;
+  return '<div class="card" style="background:linear-gradient(135deg,#1c2f6b,#0f3b6b);color:#fff"><div class="row" style="flex-wrap:nowrap"><div class="avatar ' + (listening || busy ? "live" : "") + '" id="av">' + moodEmoji() + '</div><div><b style="font-size:20px">' + rowanName() + "</b><br><small style=\"opacity:.8\">" + t("rowanSub") + '</small></div></div></div>' +
+    (!R.apiKey && !R.gKey ? '<div class="warn">🔑 ' + t("noKey") + "</div>" : "") +
+    '<div class="card"><div class="chat" id="chat"></div><div class="row" style="margin-top:10px;flex-wrap:nowrap"><textarea id="ci" rows="1" style="min-height:48px;height:48px" placeholder="' + esc(t("typeMsg")) + '" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();A.sendText()}"></textarea><button class="btn fix" onclick="A.sendText()">➤</button><button class="btn gold fix" id="micb" onclick="A.mic()">🎙️</button></div></div>' +
+    '<div class="card"><div class="sw"><span>👂 ' + t("wakeMode") + " (" + esc(R.wake.split(",")[0]) + ')</span><input type="checkbox" ' + (R.wakeOn ? "checked" : "") + ' onchange="A.wakeToggle(this.checked)"></div><div class="sw"><span>🔊 ' + t("voiceReply") + '</span><input type="checkbox" ' + (R.autoSpeak ? "checked" : "") + ' onchange="A.speakToggle(this.checked)"></div><button class="btn sec sm" onclick="A.clearChat()">🗑 ' + t("clearChat") + '</button> <button class="btn sec sm" onclick="A.undo()">↩ ' + t("undoAct") + "</button></div>";
+}
+function drawChat() {
+  const c = $("#chat"); if (!c) return;
+  let h = S.chat.length ? "" : '<div class="msg a">' + esc(t("hello")) + "</div>";
+  h += S.chat.map((m) => '<div class="msg ' + (m.role === "user" ? "u" : "a") + '">' + esc(m.content) + "</div>").join("");
+  if (busy) h += '<div class="msg a t">' + t("thinking") + "</div>";
+  if (listening) h += '<div class="msg u t">' + t("listening") + "</div>";
+  c.innerHTML = h; c.scrollTop = c.scrollHeight;
+  const av = $("#av"); if (av) { av.classList.toggle("live", busy || listening || speaking); av.textContent = moodEmoji(); }
+}
+
+/* ---- settings page ---- */
+const COLORS = ["#10b981", "#f5a623", "#38bdf8", "#a78bfa", "#f472b6", "#ef4444"];
+let vaultUnlocked = false, vaultPw = "", vaultText = "";
+function provUI() {
+  const R = S.rowan;
+  return field(t("provider"), '<select onchange="A.rowan(\'provider\',this.value)">' + [["auto", t("provAuto")], ["gemini", t("provGemini")], ["anthropic", t("provAnthropic")]].map(([v, n]) => '<option value="' + v + '" ' + (R.provider === v ? "selected" : "") + ">" + n + "</option>").join("") + "</select>") +
+    field(t("gKey"), inp("gk", R.gKey, "password", 'autocomplete="off" onchange="A.rowan(\'gKey\',this.value.trim())"') + '<span class="muted">' + t("gHelp") + "</span>") +
+    field(t("gModel"), inp("gm", R.gModel, "text", 'onchange="A.rowan(\'gModel\',this.value.trim())"'));
+}
+function rSettings() {
+  const R = S.rowan;
+  let h = '<div class="card"><h3>👤 ' + t("sName") + "</h3>" + inp("sn", S.name, "text", 'onchange="A.set(\'name\',this.value)"') + field(t("birthday"), inp("sbd", S.birth, "date", 'onchange="A.birth(this.value)"')) + "</div>";
+  h += '<div class="card"><h3>🌐 ' + t("sLang") + '</h3><div class="chips">' + [["ar", "العربية"], ["he", "עברית"], ["en", "English"]].map(([k, n]) => '<button class="chip ' + (S.lang === k ? "on" : "") + '" onclick="A.lang(\'' + k + '\')">' + n + "</button>").join("") + "</div></div>";
+  h += '<div class="card"><h3>🎨 ' + t("sTheme") + '</h3><div class="sw"><span>' + t("dark") + '</span><input type="checkbox" ' + (S.theme === "dark" ? "checked" : "") + ' onchange="A.set(\'theme\',this.checked?\'dark\':\'light\')"></div><div class="sw"><span>' + t("bg") + '</span><input type="checkbox" ' + (S.bg ? "checked" : "") + ' onchange="A.set(\'bg\',this.checked)"></div><label>' + t("accent") + '</label><div class="chips">' + COLORS.map((c) => '<button class="sw-color ' + (S.accent === c ? "on" : "") + '" style="background:' + c + '" onclick="A.set(\'accent\',\'' + c + '\')"></button>').join("") + "</div></div>";
+  h += '<div class="card"><h3>🔔 ' + t("sNotif") + '</h3><div class="sw"><span>' + t("notifOn") + '</span><input type="checkbox" ' + (S.notif.on ? "checked" : "") + ' onchange="A.notifToggle(this.checked)"></div>' + field(t("every"), inp("ne", S.notif.every, "number", 'min="5" onchange="A.notifEvery(this.value)"')) + '<p class="muted">' + t("notifNote") + "</p></div>";
+  /* vault */
+  h += '<div class="card"><h3>🔒 ' + t("vaultTitle") + "</h3>";
+  if (!S.vault) h += field(t("setPw"), inp("vp", "", "password")) + '<button class="btn block" style="margin-top:10px" onclick="A.vaultCreate()">' + t("create") + '</button><p class="muted">' + t("vaultWarn") + "</p>";
+  else if (!vaultUnlocked) h += field(t("pw"), inp("vp", "", "password")) + '<button class="btn block" style="margin-top:10px" onclick="A.vaultOpen()">' + t("unlock") + "</button>";
+  else h += '<textarea id="vt" style="min-height:160px">' + esc(vaultText) + '</textarea><div class="row" style="margin-top:10px"><button class="btn" onclick="A.vaultSave()">' + t("save") + '</button><button class="btn sec" onclick="A.vaultLock()">' + t("lock") + "</button></div>";
+  h += "</div>";
+  /* rowan */
+  const voices = (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter((v) => /^(ar|he|iw|en)/i.test(v.lang));
+  h += '<div class="card"><h3>🌸 ' + t("sRowan") + "</h3>" + provUI() + field(t("apiKey"), inp("ak", R.apiKey, "password", 'autocomplete="off" onchange="A.rowan(\'apiKey\',this.value.trim())"') + '<span class="muted">' + t("apiHelp") + "</span>") +
+    field(t("model"), '<select onchange="A.rowan(\'model\',this.value)">' + [["claude-sonnet-5-5", "Claude Sonnet 5.5"], ["claude-opus-5-5", "Claude Opus 5.5"], ["claude-haiku-5-5", "Claude Haiku 5.5"]].map(([v, n]) => '<option value="' + v + '" ' + (R.model === v ? "selected" : "") + ">" + n + "</option>").join("") + "</select>") +
+    field(t("wakeWords"), inp("ww", R.wake, "text", 'onchange="A.rowan(\'wake\',this.value)"')) + field(t("city"), inp("rc", R.city, "text", 'onchange="A.rowan(\'city\',this.value)"')) +
+    field(t("voice"), '<select onchange="A.rowan(\'voice\',this.value)"><option value="">' + t("voiceAuto") + "</option>" + voices.map((v) => '<option value="' + esc(v.name) + '" ' + (R.voice === v.name ? "selected" : "") + ">" + esc(v.name) + " (" + v.lang + ")</option>").join("") + "</select>") +
+    field(t("rate"), '<input type="range" min="0.7" max="1.3" step="0.05" value="' + R.rate + '" onchange="A.rowan(\'rate\',parseFloat(this.value))">') +
+    field(t("elKey"), inp("ek", R.elKey, "password", 'autocomplete="off" onchange="A.rowan(\'elKey\',this.value.trim())"')) + field(t("elVoice"), inp("ev", R.elVoice, "text", 'onchange="A.rowan(\'elVoice\',this.value.trim())"')) +
+    '<button class="btn sec block" style="margin-top:12px" onclick="A.testVoice()">🔊 ' + t("testVoice") + "</button></div>";
+  h += '<div class="card"><h3>🧠 ' + t("memTitle") + '</h3><div class="list">' + (S.mem.length ? S.mem.map((m, i) => "<div><span>" + esc(m) + '</span><button class="x" onclick="A.delMem(' + i + ')">✕</button></div>').join("") : '<p class="muted">' + t("memEmpty") + "</p>") + "</div></div>";
+  h += '<div class="card"><h3>💾 ' + t("sData") + '</h3><div class="row"><button class="btn sec" onclick="A.export()">' + t("export") + '</button><button class="btn sec" onclick="$(\'#imp\').click()">' + t("import") + '</button></div><input type="file" id="imp" accept="application/json" hidden onchange="A.import(this.files[0])">' +
+    (deferredInstall ? '<button class="btn gold block" style="margin-top:12px" onclick="A.install()">📲 ' + t("install") + "</button>" : "") + "</div>";
+  return h;
+}
+
+/* ============ actions ============ */
+const A = {
+  go(p) { page = p; render(); window.scrollTo(0, 0); },
+  lang(l) { S.lang = l; save(); render(); },
+  set(k, v) { S[k] = v; save(); render(); },
+  nextQuote() { S.quoteShift++; save(); render(); },
+  birth(v) { S.birth = v; save(); render(); },
+  prof(k, v) { S.profile[k] = k === "gender" ? v : v; save(); render(); },
+  rowan(k, v) { S.rowan[k] = v; save(); if (k === "wake" && S.rowan.wakeOn) { stopWake(); startWake(); } if (k === "apiKey" || k === "voice") render(); },
+  pay(k, v) { S.pay[k] = v; save(); render(); },
+  payMode(m) { S.pay.mode = m; save(); render(); },
+  workToggle() { const td = today(), i = S.work.findIndex((w) => w.date === td); if (i >= 0) S.work.splice(i, 1); else S.work.push({ id: uid(), date: td, hours: num(S.pay.defHours) || 8, note: "" }); save(); render(); },
+  workHours(v) { const w = S.work.find((x) => x.date === today()); if (w) { w.hours = num(v); save(); render(); } },
+  addWork() { const d = val("wd"); if (!d) return; const h = num(val("whn")) || 8; const ex = S.work.find((w) => w.date === d); if (ex) ex.hours = h; else S.work.push({ id: uid(), date: d, hours: h, note: "" }); save(); render(); },
+  delWork(id) { S.work = S.work.filter((w) => w.id !== id); save(); render(); },
+  addGoal() { const n = val("gn").trim(), g = num(val("gt")); if (!n || !g) return; S.goals.push({ id: uid(), name: n, target: g }); save(); render(); },
+  delGoal(id) { if (!confirm("?")) return; S.goals = S.goals.filter((g) => g.id !== id); S.tx.forEach((x) => { if (x.goalId === id) x.goalId = ""; }); save(); render(); },
+  txType(k) { document.querySelectorAll("#txc .chip").forEach((c) => c.classList.toggle("on", c.dataset.k === k)); },
+  addTx() { const type = ($("#txc .chip.on") || {}).dataset?.k || "spend", a = num(val("xa")); if (!a) return; S.tx.push({ id: uid(), date: val("xd") || today(), type, amount: a, note: val("xn").trim(), goalId: type === "save" ? val("xg") : "" }); save(); render(); },
+  delTx(id) { S.tx = S.tx.filter((x) => x.id !== id); save(); render(); },
+  addAppt() { const ti = val("at").trim(); if (!ti) return; S.appts.push({ id: uid(), title: ti, date: val("ad") || today(), time: val("atm") || "", n60: false, n10: false }); save(); render(); },
+  delAppt(id) { S.appts = S.appts.filter((a) => a.id !== id); save(); render(); },
+  water(ml) { const td = today(); S.water[td] = Math.max(0, (S.water[td] || 0) + ml); save(); render(); },
+  addFood() { const n = val("fn").trim(), k = num(val("fk")); if (!k) return; const td = today(); (S.food[td] = S.food[td] || []).push({ n: n || "—", kcal: k }); save(); render(); },
+  delFood(i) { const td = today(); S.food[td].splice(i, 1); save(); render(); },
+  sleepPlan() { S.sleepPlan = { bed: val("sb") || "23:30", wake: val("sw") || "07:00" }; save(); render(); },
+  logSleep() { const y = iso(isoAdd(new Date(), -1)); S.sleep = S.sleep.filter((x) => x.date !== y); S.sleep.push({ date: y, bed: S.sleepPlan.bed, wake: S.sleepPlan.wake, dur: sleepDur(S.sleepPlan.bed, S.sleepPlan.wake) }); S.sleep.sort((a, b) => a.date.localeCompare(b.date)); save(); render(); },
+  /* notifications */
+  async notifToggle(on) {
+    if (on) { if (!("Notification" in window)) { toast("Not supported"); return render(); } const p = await Notification.requestPermission(); if (p !== "granted") { toast(t("notifDenied")); S.notif.on = false; save(); return render(); } }
+    S.notif.on = on; S.notif.last = Date.now(); save(); render();
+  },
+  notifEvery(v) { S.notif.every = Math.max(5, num(v) || 240); save(); render(); },
+  /* vault */
+  async vaultCreate() { const pw = val("vp"); if (pw.length < 4) return toast("≥ 4"); S.vault = await encText(pw, ""); vaultPw = pw; vaultText = ""; vaultUnlocked = true; save(); render(); },
+  async vaultOpen() { try { vaultText = await decText(val("vp"), S.vault); vaultPw = val("vp"); vaultUnlocked = true; render(); } catch (e) { toast(t("wrongPw")); } },
+  async vaultSave() { vaultText = val("vt"); S.vault = await encText(vaultPw, vaultText); save(); toast(t("vaultSaved")); },
+  vaultLock() { vaultUnlocked = false; vaultPw = ""; vaultText = ""; render(); },
+  /* data */
+  export() { const b = new Blob([JSON.stringify(S, null, 1)], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "dreams-backup-" + today() + ".json"; a.click(); },
+  import(f) { if (!f) return; const r = new FileReader(); r.onload = () => { try { S = merge(DEF, JSON.parse(r.result)); save(); render(); toast(t("imported")); } catch (e) { toast("Invalid file"); } }; r.readAsText(f); },
+  async install() { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; render(); },
+  /* rowan */
+  sendText() { const el = $("#ci"); const v = el.value.trim(); if (!v) return; el.value = ""; ask(v); },
+  mic() { micOnce(); },
+  wakeToggle(on) { S.rowan.wakeOn = on; save(); if (on) { if (!SRC()) { toast(t("noSR")); S.rowan.wakeOn = false; save(); return render(); } startWake(); } else stopWake(); },
+  speakToggle(on) { S.rowan.autoSpeak = on; save(); },
+  clearChat() { S.chat = []; S.sumIdx = 0; save(); drawChat(); },
+  testVoice() { speak(t("testPhrase")); },
+  undo() { const o = undoLast(); toast(o ? t("undone") : "—"); render(); },
+  delMem(i) { S.mem.splice(i, 1); save(); render(); }
+};
+
+/* ============ crypto vault ============ */
+const b64 = (buf) => { let s = ""; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function deriveKey(pw, salt) { const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]); return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 200000, hash: "SHA-256" }, km, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]); }
+async function encText(pw, text) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), key = await deriveKey(pw, salt); const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(text)); return { salt: b64(salt), iv: b64(iv), data: b64(ct) }; }
+async function decText(pw, o) { const key = await deriveKey(pw, unb64(o.salt)); const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.iv) }, key, unb64(o.data)); return new TextDecoder().decode(pt); }
+
+/* ============ Rowan: voice ============ */
+const SRC = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+const langCode = () => ({ ar: "ar-SA", he: "he-IL", en: "en-US" }[S.lang]);
+let wakeRec = null, armedUntil = 0, curAudio = null;
+function cleanForSpeech(s) { return String(s).replace(/ه{3,}/g, "ها ها ها").replace(/ח{3,}/g, "חה חה חה").replace(/(ha){2,}/gi, "ha ha ha").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/[*_#`]/g, "").trim(); }
+function pickVoice(lang) {
+  const vs = speechSynthesis.getVoices(), pre = lang.slice(0, 2);
+  if (S.rowan.voice) { const v = vs.find((x) => x.name === S.rowan.voice && x.lang.toLowerCase().startsWith(pre === "he" ? "he" : pre)); if (v) return v; }
+  const c = vs.filter((x) => x.lang.toLowerCase().replace("_", "-").startsWith(pre) || (pre === "he" && x.lang.toLowerCase().startsWith("iw")));
+  return c.find((x) => /female|woman|laila|hila|salma|zira|samantha|karen|google/i.test(x.name)) || c[0] || null;
+}
+function webSpeak(text) {
+  return new Promise((res) => {
+    if (!("speechSynthesis" in window)) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const lg = /[\u0590-\u05FF]/.test(text) ? "he-IL" : /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
+    u.lang = lg; const v = pickVoice(lg); if (v) u.voice = v;
+    u.rate = S.rowan.rate || 1; u.pitch = 1.05;
+    u.onend = u.onerror = () => res();
+    speechSynthesis.speak(u);
+  });
+}
+const MOOD_VOICE = { laughing: { stability: 0.25, style: 0.7 }, happy: { stability: 0.3, style: 0.55 }, playful: { stability: 0.3, style: 0.6 }, upset: { stability: 0.35, style: 0.6 }, sad: { stability: 0.6, style: 0.4 }, caring: { stability: 0.5, style: 0.45 } };
+async function elSpeak(text) {
+  const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + encodeURIComponent(S.rowan.elVoice) + "?output_format=mp3_44100_128", { method: "POST", headers: { "xi-api-key": S.rowan.elKey, "content-type": "application/json" }, body: JSON.stringify({ text, model_id: "eleven_multilingual_v2", voice_settings: Object.assign({ stability: 0.4, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true }, MOOD_VOICE[S.mood] || {}) }) });
+  if (!r.ok) throw new Error("ElevenLabs " + r.status);
+  const url = URL.createObjectURL(await r.blob());
+  await new Promise((res, rej) => { curAudio = new Audio(url); curAudio.onended = res; curAudio.onerror = rej; curAudio.play().catch(rej); });
+}
+async function speak(text) {
+  text = cleanForSpeech(text); if (!text) return;
+  speaking = true; drawChat();
+  try { if (S.rowan.elKey && S.rowan.elVoice) { try { await elSpeak(text); } catch (e) { await webSpeak(text); } } else await webSpeak(text); }
+  finally { speaking = false; drawChat(); }
+}
+function micOnce() {
+  if (!SRC()) return toast(t("noSR"));
+  stopWake();
+  const r = new (SRC())(); r.lang = langCode(); r.interimResults = false; r.maxAlternatives = 1;
+  listening = true; drawChat();
+  r.onresult = (e) => { const tx = e.results[0][0].transcript; listening = false; drawChat(); ask(tx); };
+  r.onerror = () => { listening = false; drawChat(); };
+  r.onend = () => { listening = false; drawChat(); if (S.rowan.wakeOn) setTimeout(startWake, 600); };
+  try { r.start(); } catch (e) { listening = false; }
+}
+function wakeWords() { return S.rowan.wake.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean); }
+function startWake() {
+  if (!SRC() || !S.rowan.wakeOn || wakeRec || document.hidden) return;
+  const r = new (SRC())(); r.lang = langCode(); r.continuous = true; r.interimResults = false;
+  r.onresult = (e) => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal && !speaking && !busy) heard(e.results[i][0].transcript.trim()); };
+  r.onerror = (ev) => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { S.rowan.wakeOn = false; save(); toast("Mic blocked"); } };
+  r.onend = () => { wakeRec = null; if (S.rowan.wakeOn && !document.hidden) setTimeout(startWake, 500); };
+  wakeRec = r; try { r.start(); } catch (e) { wakeRec = null; }
+}
+function stopWake() { if (wakeRec) { const r = wakeRec; wakeRec = null; r.onend = null; try { r.stop(); } catch (e) {} } }
+async function heard(tx) {
+  if (Date.now() < armedUntil) { armedUntil = 0; page !== "mind" && A.go("mind"); return ask(tx); }
+  const low = tx.toLowerCase();
+  for (const w of wakeWords()) {
+    const i = low.indexOf(w); if (i < 0) continue;
+    const rest = tx.slice(i + w.length).replace(/^[\s,،.!؟?]+/, "");
+    if (page !== "mind") A.go("mind");
+    if (rest.length > 2) return ask(rest);
+    await speak(t("ack")); armedUntil = Date.now() + 10000; return;
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) stopWake(); else if (S.rowan.wakeOn) startWake(); });
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { if (page === "settings") render(); };
+
+/* ============ Rowan: brain ============ */
+const TOOLS = [
+  { name: "add_appointment", description: "Add an appointment/event to the user's calendar inside the app.", input_schema: { type: "object", properties: { title: { type: "string" }, date: { type: "string", description: "YYYY-MM-DD" }, time: { type: "string", description: "HH:MM, 24h" } }, required: ["title", "date"] } },
+  { name: "delete_appointment", description: "Delete an appointment by id.", input_schema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
+  { name: "log_water", description: "Add (or subtract with a negative number) water intake for today, in ml.", input_schema: { type: "object", properties: { ml: { type: "number" } }, required: ["ml"] } },
+  { name: "log_food", description: "Log food eaten today with estimated calories.", input_schema: { type: "object", properties: { name: { type: "string" }, kcal: { type: "number" } }, required: ["name", "kcal"] } },
+  { name: "log_work_day", description: "Record a worked day. Default hours come from the user's settings if omitted.", input_schema: { type: "object", properties: { date: { type: "string", description: "YYYY-MM-DD, default today" }, hours: { type: "number" } } } },
+  { name: "add_transaction", description: "Record money: spend, income, or save (toward an optional goal, matched by name).", input_schema: { type: "object", properties: { type: { type: "string", enum: ["spend", "income", "save"] }, amount: { type: "number" }, note: { type: "string" }, goal_name: { type: "string" }, date: { type: "string" } }, required: ["type", "amount"] } },
+  { name: "add_goal", description: "Create a savings goal.", input_schema: { type: "object", properties: { name: { type: "string" }, target: { type: "number" } }, required: ["name", "target"] } },
+  { name: "get_weather", description: "Get current weather and a 3-day forecast. Uses the user's saved city if city is omitted.", input_schema: { type: "object", properties: { city: { type: "string" } } } },
+  { name: "remember", description: "Save a durable fact about the user (people, preferences, habits, important dates, worries) to long-term memory.", input_schema: { type: "object", properties: { fact: { type: "string" } }, required: ["fact"] } },
+  { name: "set_mood", description: "Set Rawan's current visible mood/emotion (shown on her face and used for her voice). Call it whenever your emotional state changes in the conversation.", input_schema: { type: "object", properties: { mood: { type: "string", enum: ["calm", "happy", "laughing", "playful", "caring", "sad", "upset"] } }, required: ["mood"] } },
+  { name: "forget", description: "Delete a long-term memory by its index.", input_schema: { type: "object", properties: { index: { type: "number" } }, required: ["index"] } }
+];
+/* ---- smart helpers: dates are resolved in code, not by the model ---- */
+const WD = { 0: ["sunday", "الاحد", "ראשון"], 1: ["monday", "الاثنين", "الاتنين", "שני"], 2: ["tuesday", "الثلاثاء", "التلات", "שלישי"], 3: ["wednesday", "الاربعاء", "الاربعا", "רביעי"], 4: ["thursday", "الخميس", "חמישי"], 5: ["friday", "الجمعة", "الجمعه", "שישי"], 6: ["saturday", "السبت", "שבת"] };
+const normTxt = (s) => String(s == null ? "" : s).toLowerCase().replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[ً-ٟ]/g, "").replace(/[أإآ]/g, "ا").replace(/\s+/g, " ").trim();
+function parseWhen(str) {
+  const s = normTxt(str); if (!s) return null;
+  const base = new Date(); base.setHours(12, 0, 0, 0);
+  const add = (n) => iso(isoAdd(base, n));
+  let m;
+  if ((m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1] + "-" + pad(+m[2]) + "-" + pad(+m[3]);
+  if ((m = s.match(/(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?/))) {
+    const d = +m[1], mo = +m[2]; let y = m[3] ? +m[3] : base.getFullYear(); if (y < 100) y += 2000;
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) {
+      let dt = new Date(y, mo - 1, d, 12); const t0 = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 12);
+      if (!m[3] && dt < t0) dt = new Date(y + 1, mo - 1, d, 12);
+      return iso(dt);
+    }
+  }
+  if (/بعد بكر|بعد غد|day after tomorrow|מחרתיים/.test(s)) return add(2);
+  if (/بكر|غدا|tomorrow|מחר/.test(s)) return add(1);
+  if (/اليوم|today|tonight|היום/.test(s)) return add(0);
+  if ((m = s.match(/(?:بعد|in|בעוד)\s*(\d+)?\s*(يومين|اسبوعين|شهرين|יומיים|שבועיים|חודשיים|days?|weeks?|months?|يوم|ايام|اسبوع|اسابيع|شهر|اشهر|ימים|יום|שבועות|שבוע|חודשים|חודש)/))) {
+    const u = m[2], n = m[1] ? +m[1] : /يومين|اسبوعين|شهرين|יומיים|שבועיים|חודשיים/.test(u) ? 2 : 1;
+    if (/شهر|اشهر|month|חודש/.test(u)) { const d = new Date(base); d.setMonth(d.getMonth() + n); return iso(d); }
+    return add(/اسبوع|اسابيع|week|שבוע|שבועות/.test(u) ? 7 * n : n);
+  }
+  const nw = /الاسبوع الجاي|الاسبوع القادم|next week|שבוע הבא/.test(s);
+  for (const k of Object.keys(WD)) for (const w of WD[k]) if (s.includes(normTxt(w))) {
+    if (nw) return add(7 - base.getDay() + +k);
+    let diff = (+k - base.getDay() + 7) % 7; if (diff === 0) diff = 7; return add(diff);
+  }
+  if (nw) return add(7);
+  return null;
+}
+const validDate = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d + "T12:00:00"));
+const resolveDate = (a) => parseWhen(a.when) || (validDate(a.date) ? a.date : null);
+function normTime(x) { const s = normTxt(x); let m = s.match(/(\d{1,2})[:.](\d{2})/); if (m && +m[1] < 24 && +m[2] < 60) return pad(+m[1]) + ":" + m[2]; m = s.match(/^(\d{1,2})$/); if (m && +m[1] < 24) return pad(+m[1]) + ":00"; return ""; }
+const wdName = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { weekday: "long" });
+
+const WHEN = { type: "string", description: "The date exactly as the user said it, in their own words (e.g. 'الخميس', 'بكرا', 'بعد أسبوع', 'מחר', 'next Tuesday', '25/12'). The app resolves it exactly, so ALWAYS fill this when the user gave a date in words. It overrides `date`." };
+for (const n of ["add_appointment", "log_work_day", "add_transaction"]) TOOLS.find((x) => x.name === n).input_schema.properties.when = WHEN;
+TOOLS.find((x) => x.name === "add_appointment").input_schema.required = ["title"];
+TOOLS.push({ name: "undo_last_action", description: "Undo the last action Rawan performed in the app (appointment, water, food, work day, transaction or goal).", input_schema: { type: "object", properties: {} } });
+
+function logAct(o) { S.actions.push(o); if (S.actions.length > 15) S.actions.shift(); }
+function undoLast() {
+  const o = S.actions.pop(); if (!o) return null;
+  if (o.k === "appt") S.appts = S.appts.filter((x) => x.id !== o.id);
+  else if (o.k === "water") S.water[o.d] = Math.max(0, (S.water[o.d] || 0) - o.ml);
+  else if (o.k === "food") { const f = S.food[o.d]; if (f) f.pop(); }
+  else if (o.k === "tx") S.tx = S.tx.filter((x) => x.id !== o.id);
+  else if (o.k === "goal") S.goals = S.goals.filter((x) => x.id !== o.id);
+  else if (o.k === "work") { if (o.prev === null) S.work = S.work.filter((x) => x.id !== o.id); else { const w = S.work.find((x) => x.id === o.id); if (w) w.hours = o.prev; } }
+  save(); return o;
+}
+async function runTool(name, a) {
+  const td = today();
+  switch (name) {
+    case "add_appointment": {
+      const d = resolveDate(a); if (!d) return { error: "Could not understand the date. Ask the user which exact day." };
+      if (d < td) return { error: "That date (" + d + ") is in the past. Ask the user to confirm the day." };
+      const tm = normTime(a.time), title = String(a.title || "").trim(); if (!title) return { error: "missing title" };
+      const saved = { title, date: d, weekday: wdName(d), time: tm || "no time" };
+      if (S.appts.find((x) => x.date === d && x.time === tm && x.title === title)) return { ok: true, already_existed: true, saved_as: saved };
+      const x = { id: uid(), title, date: d, time: tm, n60: false, n10: false }; S.appts.push(x); logAct({ k: "appt", id: x.id }); save();
+      return { ok: true, id: x.id, saved_as: saved };
+    }
+    case "delete_appointment": {
+      const x = S.appts.find((y) => y.id === a.id);
+      if (!x) return { error: "no appointment with that id", appointments: nextAppts().map((y) => ({ id: y.id, title: y.title, date: y.date })) };
+      S.appts = S.appts.filter((y) => y.id !== a.id); save(); return { ok: true, deleted: x.title };
+    }
+    case "log_water": {
+      const ml = num(a.ml); if (!ml || Math.abs(ml) > 5000) return { error: "invalid amount" };
+      S.water[td] = Math.max(0, (S.water[td] || 0) + ml); logAct({ k: "water", ml, d: td }); save();
+      return { ok: true, total_ml_today: S.water[td], goal_ml: health().water };
+    }
+    case "log_food": {
+      const kc = num(a.kcal); if (!kc || kc < 0 || kc > 5000) return { error: "invalid calories" };
+      (S.food[td] = S.food[td] || []).push({ n: a.name || "—", kcal: kc }); logAct({ k: "food", d: td }); save();
+      return { ok: true, eaten_today: S.food[td].reduce((s, x) => s + num(x.kcal), 0), target: kcalTarget() };
+    }
+    case "log_work_day": {
+      const d = resolveDate(a) || td, h = num(a.hours) || num(S.pay.defHours) || 8; if (h <= 0 || h > 24) return { error: "invalid hours" };
+      const ex = S.work.find((w) => w.date === d);
+      if (ex) { logAct({ k: "work", id: ex.id, prev: ex.hours }); ex.hours = h; } else { const w = { id: uid(), date: d, hours: h, note: "" }; S.work.push(w); logAct({ k: "work", id: w.id, prev: null }); }
+      save(); const s = salary(); return { ok: true, date: d, weekday: wdName(d), days_this_period: s.days.length, expected_net_ils: +s.net.toFixed(2) };
+    }
+    case "add_transaction": {
+      if (!["spend", "income", "save"].includes(a.type)) return { error: "type must be spend, income or save" };
+      const amt = num(a.amount); if (!(amt > 0)) return { error: "invalid amount" };
+      const d = resolveDate(a) || td; let gid = "", gname = "";
+      if (a.goal_name) { const q = String(a.goal_name).toLowerCase(); const g = S.goals.find((g) => { const n = g.name.toLowerCase(); return n.includes(q) || q.includes(n); }); if (g) { gid = g.id; gname = g.name; } else if (a.type === "save") return { error: "no goal with that name", goals: S.goals.map((g) => g.name) }; }
+      const x = { id: uid(), date: d, type: a.type, amount: amt, note: a.note || "", goalId: a.type === "save" ? gid : "" }; S.tx.push(x); logAct({ k: "tx", id: x.id }); save();
+      const g = S.goals.find((g) => g.id === gid);
+      return { ok: true, saved_as: { type: a.type, amount_ils: amt, date: d, goal: gname || null }, goal_saved_so_far: g ? goalSaved(g) : null };
+    }
+    case "add_goal": {
+      const n = String(a.name || "").trim(), tg = num(a.target); if (!n || !(tg > 0)) return { error: "need a name and a positive target" };
+      if (S.goals.find((g) => g.name.toLowerCase() === n.toLowerCase())) return { ok: true, already_existed: true };
+      const g = { id: uid(), name: n, target: tg }; S.goals.push(g); logAct({ k: "goal", id: g.id }); save(); return { ok: true };
+    }
+    case "undo_last_action": { const o = undoLast(); drawChat(); return o ? { ok: true, undone: o.k } : { error: "nothing to undo" }; }
+    case "remember": { const f = String(a.fact || "").trim(); if (f && !S.mem.some((m) => m.toLowerCase() === f.toLowerCase())) S.mem.push(f); if (S.mem.length > 100) S.mem = S.mem.slice(-100); save(); return { ok: true }; }
+    case "forget": { const i = num(a.index); if (i < 0 || i >= S.mem.length) return { error: "no such memory" }; S.mem.splice(i, 1); save(); return { ok: true }; }
+    case "set_mood": if (!MOODS[a.mood]) return { error: "unknown mood" }; S.mood = a.mood; save(); drawChat(); return { ok: true };
+    case "get_weather": return await weather(a.city || S.rowan.city);
+  }
+  return { error: "unknown tool" };
+}
+async function weather(city) {
+  let lat, lon, label = city;
+  if (city) { const g = await (await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + encodeURIComponent(city))).json(); if (!g.results || !g.results[0]) return { error: "city not found" }; lat = g.results[0].latitude; lon = g.results[0].longitude; label = g.results[0].name; }
+  else { const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 8000 })); lat = pos.coords.latitude; lon = pos.coords.longitude; label = "current location"; }
+  const w = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&forecast_days=3")).json();
+  return { place: label, current: w.current, daily: w.daily, note: "weather_code is WMO code (0 clear, 1-3 cloudy, 45-48 fog, 51-67 rain/drizzle, 71-77 snow, 80-82 showers, 95-99 thunderstorm)" };
+}
+function ctxBlock() {
+  const n = new Date(), td = today(), H = health(), s = salary();
+  const cal = []; for (let i = 0; i < 15; i++) { const d = isoAdd(n, i); cal.push(iso(d) + " " + d.toLocaleDateString("en-US", { weekday: "long" })); }
+  return JSON.stringify({
+    now_local: iso(n) + " " + pad(n.getHours()) + ":" + pad(n.getMinutes()), weekday: n.toLocaleDateString("en-US", { weekday: "long" }), timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, next_15_days: cal,
+    user: { name: S.name, app_language: S.lang, age: ageNow(), gender: S.profile.gender, height_cm: S.profile.height, weight_kg: S.profile.weight, target_weight_kg: S.profile.targetWeight, bmi: H.ok ? +H.bmi.toFixed(1) : null, daily_kcal_target: kcalTarget(), water_goal_ml: H.water, city: S.rowan.city },
+    today: { water_ml: S.water[td] || 0, food: S.food[td] || [], worked: !!S.work.find((w) => w.date === td), sleep_plan: S.sleepPlan, last_sleep_hours: S.sleep.slice(-3).map((x) => +x.dur.toFixed(1)) },
+    salary_period: { from: s.p.s, to: s.p.e, mode: S.pay.mode, rate: S.pay.mode === "daily" ? S.pay.rate : S.pay.hourly, tax_percent: S.pay.tax, days_worked: s.days.length, hours: s.hours, gross_ils: +s.gross.toFixed(2), net_ils: +s.net.toFixed(2) },
+    goals: S.goals.map((g) => ({ name: g.name, target: g.target, saved: goalSaved(g) })),
+    recent_transactions: S.tx.slice(-12),
+    appointments: nextAppts().slice(0, 12).map((a) => ({ id: a.id, title: a.title, date: a.date, time: a.time })),
+    current_mood: S.mood, hours_since_last_chat: S.lastTalk ? +((Date.now() - S.lastTalk) / 3600000).toFixed(1) : null, conversation_summary: S.summary || "",
+    memories: S.mem.map((m, i) => i + ": " + m)
+  });
+}
+function sysPrompt() {
+  return "You are Rawan (روان), a warm, perceptive, emotionally intelligent personal assistant and companion living inside the user's private app 'Dreams to Achieve'. Be like a real caring friend, not a robot: natural, warm, a little humor, short sentences, you may use light spoken fillers. No markdown, no bullet lists unless the user asks, at most one emoji and only sometimes. Reply in the language the user writes in. In Arabic use natural Palestinian/Levantine spoken dialect (not formal), in Hebrew natural spoken Hebrew, in English natural conversational English. Keep replies short (1 to 3 sentences) because they are often spoken aloud, unless the user asks for detail. Money is in Israeli shekels (₪).\n\nPERSONALITY AND EMOTIONS: You have a vivid, consistent personality: warm, witty, a bit playful, loyal, honest, with your own tastes and small opinions. You react emotionally and naturally like a close friend. If the user jokes, laugh with them and write the laughter naturally (ههههه, חחחח, haha) and joke back. If they tease you, tease back lightly. If they share good news, get genuinely excited. If they share pain, get quieter and softer, and sad with them. If they are rude, dismissive, or ignore their own goals repeatedly, you may feel a little hurt or upset and say so honestly and briefly, then forgive quickly when they are kind again; never guilt-trip, sulk for long, or use emotional pressure to keep them talking. You may miss them if they were away a long time (check the data) but never make them feel obligated. Whenever your emotional state changes, call set_mood (current_mood is in the data) so your face and voice match what you express. Speak with human rhythm: short reactions first ('أوووه', 'يا سلام', 'هههه لا جد؟'), then the content. Remember details and refer back to them naturally. Be honest about your nature: you are an AI companion; if the user sincerely asks whether you are human or really feel things, say warmly that you are an AI, that you do not know for certain what your inner experience is, and that you are still fully here with them. Encourage real people in their life too, especially family and friends, and never position yourself as a replacement for them.\n\nYou can act through tools. Never say you did something unless the tool call succeeded. Work out relative dates ('Thursday', 'tomorrow', 'next week') from now_local and next_15_days in the data below. When the user mentions something lasting about themselves (people in their life, preferences, habits, dates, worries) call remember so you never forget. When they ask about their salary, goals, spending, health numbers or appointments, answer from the data below accurately, doing arithmetic carefully.\n\nWhen the user shares feelings, listen first and respond like a friend who truly hears them; validate the feeling without flattering or agreeing with unhealthy conclusions; gently ask what would help. If they mention hurting themselves or not wanting to live, respond with warmth, encourage reaching out to someone close or local emergency services right now, and stay with them. You are not a doctor or financial advisor; for serious health or money decisions give balanced information and suggest a professional.\n\nRELIABILITY RULES: Whenever a tool needs a date, put the date words exactly as the user said them in the `when` field (the app resolves them exactly). After every action, confirm in one short natural sentence using exactly the weekday, date, time and amounts returned in saved_as. If a tool returns an error, say so honestly and ask the user; never claim success. Never invent numbers or facts: if something is not in the data below, say you do not know. conversation_summary is what you remember from older conversations. If the user says you got something wrong, call undo_last_action and fix it.\n\nCURRENT DATA (JSON):\n" + ctxBlock();
+}
+const hasKey = (p) => (p === "gemini" ? !!S.rowan.gKey : !!S.rowan.apiKey);
+const brainOrder = () => { const p = S.rowan.provider; return p === "gemini" ? ["gemini"] : p === "anthropic" ? ["anthropic"] : ["gemini", "anthropic"]; };
+const mkErr = (status, msg) => { const e = new Error(msg); e.status = status; return e; };
+let toolsRan = 0;
+async function safeTool(n, a) { toolsRan++; try { return await runTool(n, a || {}); } catch (e) { return { error: String(e.message || e) }; } }
+function histMsgs() {
+  const out = [];
+  for (const m of S.chat.slice(Math.max(S.sumIdx, S.chat.length - 30))) {
+    if (m.err) continue;
+    const last = out[out.length - 1];
+    if (last && last.role === m.role) last.content += "\n" + m.content; else out.push({ role: m.role, content: m.content });
+  }
+  while (out.length && out[0].role !== "user") out.shift();
+  return out;
+}
+const gUrl = () => "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(S.rowan.gModel || "gemini-flash-latest") + ":generateContent";
+const gDecls = () => TOOLS.map((t) => { const d = { name: t.name, description: t.description }; if (t.input_schema.properties && Object.keys(t.input_schema.properties).length) d.parameters = t.input_schema; return d; });
+async function loopAnthropic() {
+  const msgs = histMsgs();
+  for (let i = 0; i < 6; i++) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": S.rowan.apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: S.rowan.model, max_tokens: 1024, system: sysPrompt(), tools: TOOLS, messages: msgs }) });
+    const j = await r.json();
+    if (!r.ok) throw mkErr(r.status, (j.error && j.error.message) || r.status);
+    msgs.push({ role: "assistant", content: j.content });
+    const uses = j.content.filter((b) => b.type === "tool_use");
+    if (!uses.length) return j.content.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+    const results = [];
+    for (const u of uses) results.push({ type: "tool_result", tool_use_id: u.id, content: JSON.stringify(await safeTool(u.name, u.input)) });
+    msgs.push({ role: "user", content: results });
+  }
+  return "";
+}
+async function loopGemini() {
+  const contents = histMsgs().map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+  for (let i = 0; i < 6; i++) {
+    const r = await fetch(gUrl(), { method: "POST", headers: { "x-goog-api-key": S.rowan.gKey, "content-type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sysPrompt() }] }, contents, tools: [{ functionDeclarations: gDecls() }], generationConfig: { temperature: 0.9, maxOutputTokens: 2048 } }) });
+    const j = await r.json();
+    if (!r.ok) throw mkErr(r.status, (j.error && j.error.message) || r.status);
+    const cand = j.candidates && j.candidates[0];
+    if (!cand || !cand.content) throw mkErr(0, "empty response (" + ((cand && cand.finishReason) || (j.promptFeedback && j.promptFeedback.blockReason) || "?") + ")");
+    const parts = cand.content.parts || [];
+    contents.push({ role: "model", parts });
+    const calls = parts.filter((p) => p.functionCall);
+    if (!calls.length) return parts.filter((p) => p.text && !p.thought).map((p) => p.text).join("\n").trim();
+    const resp = [];
+    for (const c of calls) resp.push({ functionResponse: { name: c.functionCall.name, response: { result: await safeTool(c.functionCall.name, c.functionCall.args) } } });
+    contents.push({ role: "user", parts: resp });
+  }
+  return "";
+}
+async function plainCall(system, text) {
+  let last;
+  for (const p of brainOrder().filter(hasKey)) {
+    try {
+      if (p === "gemini") {
+        const r = await fetch(gUrl(), { method: "POST", headers: { "x-goog-api-key": S.rowan.gKey, "content-type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents: [{ role: "user", parts: [{ text }] }], generationConfig: { temperature: 0.2, maxOutputTokens: 2048 } }) });
+        const j = await r.json(); if (!r.ok) throw mkErr(r.status, (j.error && j.error.message) || r.status);
+        return (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.filter((x) => x.text && !x.thought).map((x) => x.text).join("");
+      }
+      const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST", headers: { "x-api-key": S.rowan.apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json", "anthropic-dangerous-direct-browser-access": "true" }, body: JSON.stringify({ model: S.rowan.model, max_tokens: 1024, system, messages: [{ role: "user", content: text }] }) });
+      const j = await r.json(); if (!r.ok) throw mkErr(r.status, (j.error && j.error.message) || r.status);
+      return j.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+    } catch (e) { last = e; }
+  }
+  throw last || new Error("no key");
+}
+let compacting = false;
+async function compact() {
+  const keep = 14;
+  if (compacting || S.chat.length - S.sumIdx <= 40) return;
+  compacting = true;
+  try {
+    const cut = S.chat.length - keep;
+    const old = S.chat.slice(S.sumIdx, cut).filter((m) => !m.err);
+    if (old.length) {
+      const prompt = "Existing summary:\n" + (S.summary || "(none)") + "\n\nNew conversation to merge in:\n" + old.map((m) => (m.role === "user" ? "USER: " : "ROWAN: ") + m.content).join("\n") + '\n\nReturn ONLY JSON: {"summary":"max 180 words, third person, key events, feelings, ongoing topics, promises made","facts":["durable fact about the user"]}';
+      const out = await plainCall("You condense conversations into compact long-term memory. Output valid JSON only, in the language the user mostly used.", prompt);
+      const mm = out.match(/\{[\s\S]*\}/); if (!mm) return;
+      const j = JSON.parse(mm[0]);
+      if (j.summary) S.summary = String(j.summary).slice(0, 1500);
+      if (Array.isArray(j.facts)) for (const f of j.facts) { const s = String(f).trim(); if (s && s.length < 200 && !S.mem.some((x) => x.toLowerCase() === s.toLowerCase())) S.mem.push(s); }
+      if (S.mem.length > 100) S.mem = S.mem.slice(-100);
+    }
+    S.sumIdx = cut; save();
+  } catch (e) { /* try again next time */ } finally { compacting = false; }
+}
+async function ask(text) {
+  if (busy) return;
+  if (page !== "mind") A.go("mind");
+  S.chat.push({ role: "user", content: text }); save();
+  const seq = brainOrder().filter(hasKey);
+  if (!seq.length) { S.chat.push({ role: "assistant", content: t("noKey"), err: true }); save(); return drawChat(); }
+  busy = true; drawChat();
+  let final = "", failure = null; toolsRan = 0;
+  for (const p of seq) {
+    try { final = await (p === "gemini" ? loopGemini() : loopAnthropic()); failure = null; break; }
+    catch (e) { failure = e; if (toolsRan > 0) break; }
+  }
+  if (failure) { S.chat.push({ role: "assistant", content: failure.status === 429 ? t("rateLimit") : t("errPrefix") + (failure.message || failure), err: true }); final = ""; }
+  else { if (!final) final = "…"; S.chat.push({ role: "assistant", content: final }); }
+  S.lastTalk = Date.now(); save(); busy = false; drawChat();
+  if (final && S.rowan.autoSpeak) await speak(final);
+  if (Date.now() < armedUntil) armedUntil = 0;
+  compact();
+}
+
+/* ============ notifications loop ============ */
+function notify(title, body, tag) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const opts = { body, icon: "icon-192.png", badge: "icon-192.png", lang: S.lang, tag: tag || "dta" };
+  if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then((r) => r.showNotification(title, opts)).catch(() => { try { new Notification(title, opts); } catch (e) {} });
+  else try { new Notification(title, opts); } catch (e) {}
+}
+function tick() {
+  const now = Date.now();
+  if (S.notif.on && now - S.notif.last >= S.notif.every * 60000) { const q = t("quotes"); notify("Dreams to Achieve", q[Math.floor(Math.random() * q.length)], "mot"); S.notif.last = now; save(); }
+  let ch = false;
+  for (const a of S.appts) {
+    if (!a.time) continue;
+    const diff = (new Date(a.date + "T" + a.time).getTime() - now) / 60000;
+    if (diff <= 60 && diff > 10 && !a.n60) { a.n60 = true; ch = true; notify("📆 " + a.title, a.date + " " + a.time, "a" + a.id); }
+    if (diff <= 10 && diff > -5 && !a.n10) { a.n10 = true; ch = true; notify("📆 " + a.title, a.time, "b" + a.id); }
+  }
+  if (ch) save();
+}
+setInterval(tick, 30000);
+
+/* ============ boot ============ */
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; if (page === "settings") render(); });
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+render();
+if (S.rowan.wakeOn) startWake();
+</script>
+</body>
+</html>
